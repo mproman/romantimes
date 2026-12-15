@@ -9,6 +9,7 @@ It is a static site with no build step: one HTML page that reads each day's edit
 - `index.html`: the page, with its styles and script
 - `editions/index.json`: the list of editions, newest first
 - `editions/YYYY-MM-DD.json`: one file per day
+- `vercel.json`, `.vercelignore`: Vercel hosting settings
 
 ## Preview
 
@@ -19,6 +20,12 @@ python3 -m http.server 8000
 ```
 
 Then go to http://localhost:8000.
+
+## Deploy on Vercel
+
+Import the repository in Vercel and deploy. `vercel.json` sets the project up as a static site: no framework, no install or build step, files served from the repository root. Edition files are served with `Cache-Control: max-age=0, must-revalidate`, so a new edition shows as soon as its deploy finishes. `.vercelignore` keeps this README off the site.
+
+From the command line: `npx vercel` for a preview, `npx vercel --prod` for production.
 
 ## Add an edition
 
