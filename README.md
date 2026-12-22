@@ -10,6 +10,8 @@ It is a static site with no build step: one HTML page that reads each day's edit
 - `editions/index.json`: the list of editions, newest first
 - `editions/YYYY-MM-DD.json`: one file per day
 - `vercel.json`, `.vercelignore`: Vercel hosting settings
+- `EDITION.md`: how the daily edition is written
+- `scripts/check_edition.py`: checks the editions before they are published
 
 ## Preview
 
@@ -26,6 +28,10 @@ Then go to http://localhost:8000.
 Import the repository in Vercel and deploy. `vercel.json` sets the project up as a static site: no framework, no install or build step, files served from the repository root. Edition files are served with `Cache-Control: max-age=0, must-revalidate`, so a new edition shows as soon as its deploy finishes. `.vercelignore` keeps this README off the site.
 
 From the command line: `npx vercel` for a preview, `npx vercel --prod` for production.
+
+## Daily updates
+
+A scheduled Claude task writes a new edition every morning at 5:37 AM Eastern by following `EDITION.md`, checks it with `scripts/check_edition.py` and pushes it to `main`. Vercel then redeploys. A page left open reloads the edition when you come back to its tab after 10 minutes or more.
 
 ## Add an edition
 

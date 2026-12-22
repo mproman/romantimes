@@ -132,6 +132,11 @@ const show=async()=>{
   }catch(e){main.replaceChildren(el('p','This edition could not be loaded. Reload the page to try again.',{className:'note'}))}
 };
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+let loaded=Date.now();
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible'||Date.now()-loaded<6e5)return;
+  loaded=Date.now();for(const k in cache)delete cache[k];show();
+});
 const keep=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch(e){return null}};
 if(keep('rt-theme'))root.dataset.theme=keep('rt-theme');
 $('theme').onclick=()=>{
